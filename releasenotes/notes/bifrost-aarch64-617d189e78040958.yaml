@@ -1,0 +1,4 @@
+---
+features:
+  - |
+    Bifrost images are now built on ``aarch64``.
