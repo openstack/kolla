@@ -19,7 +19,7 @@ Kolla's mission statement is:
     to provide deployment tools for operating OpenStack clouds.
 
 Kolla provides tools to create containers that can be run under either
-`Docker <https://docker.com/>`__ or `Podman <https://podman.io/>`, as well as
+`Docker <https://docker.com/>`__ or `Podman <https://podman.io/>`__, as well as
 `Ansible <https://ansible.com/>`__ playbooks to deploy OpenStack on baremetal
 or virtual machine to meet Kolla's mission.
 
