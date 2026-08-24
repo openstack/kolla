@@ -63,6 +63,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}" build-date="{{ build
 
 {% elif base_package_type == 'deb' %}
 
+{{ macros.enable_extra_repos(['ceph']) }}
+
     {% set nova_libvirt_packages = [
         'ceph-common',
         'ebtables',

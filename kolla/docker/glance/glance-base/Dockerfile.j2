@@ -20,6 +20,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
         'python3-rbd'
     ] %}
 {% elif base_package_type == 'deb' %}
+
+{{ macros.enable_extra_repos(['ceph']) }}
+
     {% set glance_base_packages = [
         'python3-rados',
         'python3-rbd'

@@ -20,6 +20,11 @@ deb:
     gpg_key: "opensearch.asc"
 
 debian:
+  ceph:
+    url: "https://download.ceph.com/debian-umbrella"
+    suite: "trixie"
+    component: "main"
+    gpg_key: "ceph.asc"
   debian:
     distro: True
   debian-security:
@@ -76,6 +81,11 @@ ubuntu:
     suite: "noble-updates/gazpacho"
     component: "main"
     gpg_key: "/usr/share/keyrings/ubuntu-cloud-keyring.gpg"
+  ceph:
+    url: "https://download.ceph.com/debian-umbrella"
+    suite: "noble"
+    component: "main"
+    gpg_key: "ceph.asc"
   erlang:
     url: "https://ppa.launchpadcontent.net/rabbitmq/rabbitmq-erlang/ubuntu"
     suite: "noble"
@@ -123,8 +133,9 @@ ubuntu-aarch64:
 
 rpm:
   ceph:
-    distro: True
-    name: "centos-ceph-squid"
+    gpgkey: "https://download.ceph.com/keys/release.gpg"
+    baseurl: "https://download.ceph.com/rpm-umbrella/el10/$basearch"
+    name: "centos-ceph-umbrella"
   crb:
     distro: True
     name: "crb"

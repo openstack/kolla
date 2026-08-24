@@ -22,6 +22,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 
 {% elif base_package_type == 'deb' %}
 
+{{ macros.enable_extra_repos(['ceph']) }}
+
     {% set gnocchi_base_packages = [
         'librados-dev',
         'python3-rados',
