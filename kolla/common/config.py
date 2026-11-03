@@ -37,7 +37,7 @@ DISTRO_PRETTY_NAME = {
 }
 
 OPENSTACK_RELEASE = 'master'
-OPENSTACK_RELEASE_CODENAME = 'Gazpacho'
+OPENSTACK_RELEASE_CODENAME = 'Hibiscus'
 
 # TODO(mandre) check for file integrity instead of downloading from an HTTPS
 # source
