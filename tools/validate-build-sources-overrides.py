@@ -46,7 +46,6 @@ EXCLUDED_SOURCES = {
     'magnum-conductor-plugin-helm',
     # GitHub projects that are not registered with the OpenStack Zuul
     # tenant (unlike gnocchixyz/gnocchi), so they can't be required-projects.
-    'kerbside-base',
     'mariadb-server-plugin-mariadb-docker',
 }
 

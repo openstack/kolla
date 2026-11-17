@@ -26,12 +26,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 {{ macros.install_packages(kerbside_packages | customizable("packages")) }}
 
 {% set kerbside_pip_packages = [
-    '/kerbside'
+    'kerbside'
 ] %}
 
-ADD kerbside-base-archive /kerbside-source
-RUN ln -s kerbside-source/* kerbside \
-    && if [ "$(ls /plugins)" ]; then \
+{% set kerbside_plugins_pip_packages = [
+    '/plugins/*'
+] %}
+
+ADD plugins-archive /
+
+RUN if [ "$(ls /plugins)" ]; then \
            {{ macros.install_pip(kerbside_plugins_pip_packages) }}; \
        fi \
     && {{ macros.install_pip(kerbside_pip_packages | customizable("pip_packages"), false) }} \
