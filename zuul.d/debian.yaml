@@ -51,19 +51,18 @@
     check:
       jobs:
         - kolla-build-debian-bookworm
-        - kolla-build-debian-bookworm-podman
     check-arm64:
       jobs:
         - kolla-build-debian-bookworm-arm64
     gate:
       jobs:
         - kolla-build-debian-bookworm
-        - kolla-build-debian-bookworm-podman
     experimental:
       jobs:
         - kolla-build-debian-bookworm-no-infra-wheels
     periodic-stable:
       jobs:
+        - kolla-build-debian-bookworm-podman
         - kolla-publish-debian-bookworm-quay
     periodic-weekly:
       jobs:
