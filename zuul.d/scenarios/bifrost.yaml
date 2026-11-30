@@ -6,6 +6,10 @@
     check:
       jobs:
         - kolla-ansible-debian-bookworm-bifrost:
-            files: ^docker/bifrost/
+            files:
+              - ^docker/base/
+              - ^docker/bifrost/
         - kolla-ansible-ubuntu-noble-bifrost:
-            files: ^docker/bifrost/
+            files:
+              - ^docker/base/
+              - ^docker/bifrost/
