@@ -11,13 +11,16 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 
 {% if base_package_type == 'rpm' %}
 
-{{ macros.enable_extra_repos(['crb']) }}
+{{ macros.enable_extra_repos(['ceph','crb']) }}
 
     {% set manila_share_packages = [
         'ceph-common',
         'sqlite',
     ] %}
 {% elif base_package_type == 'deb' %}
+
+{{ macros.enable_extra_repos(['ceph']) }}
+
     {% set manila_share_packages = [
         'ceph-common',
         'glusterfs-client',

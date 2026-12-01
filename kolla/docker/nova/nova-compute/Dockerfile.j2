@@ -49,6 +49,8 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 
 {% elif base_package_type == 'deb' %}
 
+{{ macros.enable_extra_repos(['ceph']) }}
+
     {% set nova_compute_packages = [
         'ceph-common',
         'dosfstools',

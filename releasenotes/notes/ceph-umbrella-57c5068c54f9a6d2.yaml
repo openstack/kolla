@@ -1,0 +1,6 @@
+---
+features:
+  - |
+    Ceph client libraries version in containers has been updated to
+    ``Umbrella``. All distributions are now also using ``download.ceph.com``
+    as the source for packages.

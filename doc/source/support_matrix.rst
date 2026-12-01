@@ -28,6 +28,8 @@ these distribution.
 Ceph versions in Kolla images
 =============================
 
+Ceph in Kolla images comes from `Ceph upstream <https://download.ceph.com/>`__
+
 .. csv-table:: Ceph versions
    :header-rows: 2
    :stub-columns: 1
