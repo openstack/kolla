@@ -1,0 +1,7 @@
+---
+upgrade:
+  - |
+    Python packages that are no longer used by any OpenStack project have
+    been removed from the ``openstack-base`` image, and the retired
+    ``networking-hyperv`` plugin has been removed from the ``neutron-server``
+    image.

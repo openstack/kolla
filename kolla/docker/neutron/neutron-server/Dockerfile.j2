@@ -9,9 +9,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 
 {{ macros.kolla_enable_base_repos() }}
 
-{% set neutron_server_pip_packages = [
-    'networking-hyperv'
-] %}
+{% set neutron_server_pip_packages = [] %}
 
 {% set neutron_server_plugins_pip_packages = [
     '/plugins/*'
