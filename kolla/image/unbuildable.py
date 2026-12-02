@@ -16,7 +16,6 @@
 # must match for skip to happen.
 UNBUILDABLE_IMAGES = {
     'aarch64': {
-        "bifrost-base",        # someone need to get upstream working first
     },
 
     'debian': {
