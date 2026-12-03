@@ -1,6 +1,11 @@
 ---
-# Path to the kolla-build log files, used to find each image's parent.
-kolla_build_tests_logs_dir: "{{ zuul_output_dir }}/logs/kolla/build"
+# Path to the virtualenv kolla is installed in. The package report module
+# parses Dockerfiles with kolla, so it runs with this virtualenv's Python.
+kolla_build_tests_virtualenv_path: "/tmp/kolla-virtualenv"
+
+# Path to the Dockerfiles rendered by kolla-build, used to find each
+# image's parent.
+kolla_build_tests_dockerfile_dir: "{{ zuul_output_dir }}/logs/kolla/build/work_dir/docker"
 
 # Directory to write packages-info.txt and packages-info.json to.
 kolla_build_tests_report_dir: "{{ zuul_output_dir }}/logs/kolla"
