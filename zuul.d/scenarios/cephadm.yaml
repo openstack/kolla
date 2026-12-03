@@ -10,5 +10,9 @@
         - kolla-ansible-debian-bookworm-cephadm-upgrade: *files
         - kolla-ansible-rocky-10-cephadm: *files
         - kolla-ansible-rocky-10-cephadm-upgrade: *files
-        - kolla-ansible-ubuntu-noble-cephadm: *files
-        - kolla-ansible-ubuntu-noble-cephadm-upgrade: *files
+        # NOTE: Ubuntu Noble kernel and Ceph client libraries do not
+        # support aes256k CephX keys
+        # https://bugs.launchpad.net/kolla-ansible/+bug/2166613
+        # https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2171558
+        #- kolla-ansible-ubuntu-noble-cephadm: *files
+        #- kolla-ansible-ubuntu-noble-cephadm-upgrade: *files
