@@ -26,10 +26,12 @@ deb:
 
 debian:
   erlang:
-    url: "https://ppa.launchpadcontent.net/rabbitmq/rabbitmq-erlang/ubuntu"
-    suite: "jammy"
+    url: |
+      https://deb1.rabbitmq.com/rabbitmq-erlang/debian/bookworm
+      https://deb2.rabbitmq.com/rabbitmq-erlang/debian/bookworm
+    suite: "bookworm"
     component: "main"
-    gpg_key: "erlang-ppa.gpg"
+    gpg_key: "rabbitmq.gpg"
   docker-ce:
     url: "https://download.docker.com/linux/debian"
     suite: "bookworm"
@@ -51,27 +53,30 @@ debian:
     component: ""
     gpg_key: "proxysql.asc"
   rabbitmq:
-    url: "https://deb1.rabbitmq.com/rabbitmq-server/debian/bookworm"
+    url: |
+      https://deb1.rabbitmq.com/rabbitmq-server/debian/bookworm
+      https://deb2.rabbitmq.com/rabbitmq-server/debian/bookworm
     suite: "bookworm"
     component: "main"
     gpg_key: "rabbitmq.gpg"
 
 debian-aarch64:
-  rabbitmq:
-    url: "https://deb1.rabbitmq.com/rabbitmq-server/debian/bookworm"
-    suite: "bookworm"
+  # NOTE(mnasiadka): deb1/deb2.rabbitmq.com do not provide arm64 Erlang
+  # builds - use the Launchpad PPA instead.
+  erlang:
+    url: "https://ppa.launchpadcontent.net/rabbitmq/rabbitmq-erlang/ubuntu"
+    suite: "jammy"
     component: "main"
-    # NOTE(mnasiadka): Since rabbitmq is really noarch and community mirror is not
-    # syncing binary-aarch64 - we're using amd64 here.
-    arch: "amd64"
-    gpg_key: "rabbitmq.gpg"
+    gpg_key: "erlang-ppa.gpg"
 
 ubuntu:
   erlang:
-    url: "https://ppa.launchpadcontent.net/rabbitmq/rabbitmq-erlang/ubuntu"
+    url: |
+      https://deb1.rabbitmq.com/rabbitmq-erlang/ubuntu/noble
+      https://deb2.rabbitmq.com/rabbitmq-erlang/ubuntu/noble
     suite: "noble"
     component: "main"
-    gpg_key: "erlang-ppa.gpg"
+    gpg_key: "rabbitmq.gpg"
   docker-ce:
     url: "https://download.docker.com/linux/ubuntu"
     suite: "noble"
@@ -93,20 +98,21 @@ ubuntu:
     component: ""
     gpg_key: "proxysql.asc"
   rabbitmq:
-    url: "https://deb1.rabbitmq.com/rabbitmq-server/ubuntu/noble"
+    url: |
+      https://deb1.rabbitmq.com/rabbitmq-server/ubuntu/noble
+      https://deb2.rabbitmq.com/rabbitmq-server/ubuntu/noble
     suite: "noble"
     component: "main"
     gpg_key: "rabbitmq.gpg"
 
 ubuntu-aarch64:
-  rabbitmq:
-    url: "https://deb1.rabbitmq.com/rabbitmq-server/ubuntu/noble"
+  # NOTE(mnasiadka): deb1/deb2.rabbitmq.com do not provide arm64 Erlang
+  # builds - use the Launchpad PPA instead.
+  erlang:
+    url: "https://ppa.launchpadcontent.net/rabbitmq/rabbitmq-erlang/ubuntu"
     suite: "noble"
     component: "main"
-    # NOTE(mnasiadka): Since rabbitmq is really noarch and community mirror is not
-    # syncing binary-aarch64 - we're using amd64 here.
-    arch: "amd64"
-    gpg_key: "rabbitmq.gpg"
+    gpg_key: "erlang-ppa.gpg"
 
 rpm:
   ceph:
