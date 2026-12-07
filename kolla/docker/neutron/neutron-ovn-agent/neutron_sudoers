@@ -1,0 +1,5 @@
+neutron ALL = (root) NOPASSWD: /var/lib/kolla/venv/bin/privsep-helper
+neutron ALL = (root) NOPASSWD: /usr/sbin/ip netns exec *, /sbin/ip netns exec *
+neutron ALL = (root) NOPASSWD: /usr/local/lib/neutron-wrappers/copy-wrappers, /usr/local/lib/neutron-wrappers/delete-wrappers
+# TODO(mnasiadka): Remove this once we drop rootwrap usage
+neutron ALL = (root) NOPASSWD: /var/lib/kolla/venv/bin/neutron-rootwrap /etc/neutron/rootwrap.conf *

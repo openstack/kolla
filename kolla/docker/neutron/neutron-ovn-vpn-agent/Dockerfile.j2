@@ -26,6 +26,9 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 {{ macros.install_packages(neutron_ovn_vpn_agent_packages | customizable("packages")) }}
 
 {{ macros.kolla_patch_sources() }}
+COPY neutron_sudoers /etc/sudoers.d/kolla_neutron_sudoers
+RUN chmod 750 /etc/sudoers.d \
+    && chmod 440 /etc/sudoers.d/kolla_neutron_sudoers
 
 {% block neutron_ovn_vpn_agent_footer %}{% endblock %}
 {% block footer %}{% endblock %}
