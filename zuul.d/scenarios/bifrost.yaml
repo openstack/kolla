@@ -6,6 +6,8 @@
     check:
       jobs:
         - kolla-ansible-debian-trixie-bifrost: &files
-            files: ^kolla/docker/bifrost/
+            files:
+              - ^kolla/docker/base/
+              - ^kolla/docker/bifrost/
         - kolla-ansible-rocky-10-bifrost: *files
         - kolla-ansible-ubuntu-noble-bifrost: *files
