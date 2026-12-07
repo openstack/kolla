@@ -8,6 +8,7 @@
         - kolla-ansible-debian-trixie: &files
             files:
               - ^kolla/common/sources.yaml
+              - ^kolla/template/repos.yaml
               - ^kolla/docker/
         - kolla-ansible-debian-trixie-upgrade: *files
         - kolla-ansible-rocky-10: *files

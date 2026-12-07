@@ -314,11 +314,13 @@ def handle_repos(context, reponames, mode):
                     suite = _repo['suite'].replace(
                       '{openstack_release_codename}',
                       openstack_release_codename.lower())
+                    # NOTE(mnasiadka): Support multiple urls
+                    url = ' '.join(_repo['url'].splitlines())
                     commands += APT_REPO.format(
                         component=_repo['component'],
                         signed_by=signed_by,
                         suite=suite,
-                        url=_repo['url'],
+                        url=url,
                         repo=repo,
                     )
                     if _repo.get('trusted'):
