@@ -1,0 +1,11 @@
+---
+upgrade:
+  - |
+    The ``kerbside-base`` image now installs Kerbside from PyPI instead of
+    the ``develop`` branch of its git repository. The ``kerbside-base``
+    source has been removed from ``sources.yaml``. Use
+    ``kerbside_base_pip_packages_override`` to install a different version.
+fixes:
+  - |
+    Fixes installation of plugins in the ``kerbside-base`` image. Plugins
+    defined with ``kerbside-base-plugin-*`` sections were silently ignored.
