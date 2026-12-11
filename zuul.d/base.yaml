@@ -12,7 +12,7 @@
       - zuul: openstack/ansible-collection-kolla
     required-projects:
       - name: gnocchixyz/gnocchi
-        override-checkout: 4.7.0
+        override-checkout: 4.7.1
       - openstack/aodh
       - openstack/barbican
       - openstack/bifrost

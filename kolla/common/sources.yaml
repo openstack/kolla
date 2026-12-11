@@ -35,18 +35,18 @@ etcd:
   # NOTE(mnasiadka): lts_branch pins check_sources.py to the 3.6.x
   # release series instead of jumping to the latest major.minor.
   lts_branch: "3.6"
-  version: "3.6.15"
+  version: "3.6.17"
   type: "url"
   sha256:
-    amd64: "b51d86e6bff2168de5ba8cd631c0fe6c785c7a1b32b083079f5677d6b7e2772c"
-    arm64: "567d9b8fa9e75b349600d2b64ef9bf6bc6d512cea75a2ce1c39b1b3046131244"
+    amd64: "5c6365e03d0c81f605458f3f9a115f6daaebca08d1fb42d3ab0f1a38fd30909c"
+    arm64: "cb49ad3c3a722957c8ddfd77870539f7db89d00c2a970c014dead2cb62792814"
   location: "https://github.com/etcd-io/etcd/releases/download/v${version}/etcd-v${version}-linux-${debian_arch}.tar.gz"
 glance-base:
   type: "url"
   location: "$tarballs_base/openstack/glance/glance-${openstack_branch}.tar.gz"
 gnocchi-base:
   type: "git"
-  reference: "4.7.0"
+  reference: "4.7.1"
   location: "https://github.com/gnocchixyz/gnocchi.git"
 heat-base:
   type: "url"
@@ -123,14 +123,14 @@ magnum-base:
   type: "url"
   location: "$tarballs_base/openstack/magnum/magnum-${openstack_branch}.tar.gz"
 magnum-conductor-plugin-helm:
-  version: "v4.3.0"
+  version: "v4.3.3"
   type: "url"
   # NOTE(mnasiadka): location points to get.helm.sh, but
   # check_sources needs github releases access
   github: "helm/helm"
   sha256:
-    amd64: "86584a54def73570558f66f5111cc53dfed56689637ae32c1201205d494f54fb"
-    arm64: "31c5794dd55c66a51e6b7d2e2ac7a114ae8b1de41ff1d9ba51748ac973b06a08"
+    amd64: "6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+    arm64: "4df87b2eb63600185b960efb3eb16524e4cc50a0165555943639fae4ca462637"
   location: "https://get.helm.sh/helm-${version}-linux-${debian_arch}.tar.gz"
 manila-base:
   type: "url"
@@ -201,25 +201,25 @@ placement-base:
   type: "url"
   location: "$tarballs_base/openstack/placement/placement-${openstack_branch}.tar.gz"
 prometheus-alertmanager:
-  version: "0.34.1"
+  version: "0.35.1"
   type: "url"
   sha256:
-    amd64: "265b9d1e55ef0d5306a436018af6d2b686c2ce051f03d968f7464ecb1372a7e8"
-    arm64: "d98d6cbaf52151c7e76e24355fec88b11cebcb9875d4cdd8b76ddce7a7e5535c"
+    amd64: "626bb9ae4486e14044705a6d6a0394f2ad8e3bf40df918f18f15b3d3775aa069"
+    arm64: "780c75de6941bcb31f2663679d190c9b62a714f5de5fb1e449213b4240e1279c"
   location: "https://github.com/prometheus/alertmanager/releases/download/v${version}/alertmanager-${version}.linux-${debian_arch}.tar.gz"
 prometheus-blackbox-exporter:
-  version: "0.28.0"
+  version: "0.30.0"
   type: "url"
   sha256:
-    amd64: "caf5d242fb1cf6d5cb678f3f799f22703d4fafea26b03dcbbd7e1f1825e06329"
-    arm64: "63312be0983d85e5109710a7dc93df3051157ae581853fa3655d171cc1b2806e"
+    amd64: "91a606bba48670aa51ec451180758c9ceaf64beacfc4fc7b717b74a25338845c"
+    arm64: "ce1ded666c258996aa6370aa30425206d1bac49ee8da9d3b93f80f21a60b2311"
   location: "https://github.com/prometheus/blackbox_exporter/releases/download/v${version}/blackbox_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-cadvisor:
-  version: "0.60.6"
+  version: "0.61.1"
   type: "url"
   sha256:
-    amd64: "c381c2c911bc43d465d1e0eaff60f96d58c031c409bddf06da0316fdde8a9296"
-    arm64: "d788162d9deea8aa024fd79a0a685df90a987362d8f0e580f822474c1fbef7f9"
+    amd64: "6d7cbf3324c48bc122cd246845cb0ae682fa32145e80c8bc37f3a6f6047e97a3"
+    arm64: "da34d792f8fc91668b296a8e47c0b4588f52a9016c808024f7943b48186b7769"
   location: "https://github.com/google/cadvisor/releases/download/v${version}/cadvisor-v${version}-linux-${debian_arch}"
 prometheus-elasticsearch-exporter:
   version: "1.11.0"
@@ -229,39 +229,39 @@ prometheus-elasticsearch-exporter:
     arm64: "7020d10e29896d329cecc7bfe2e90dcc376d68fc0c75ac27014af3747870ce1f"
   location: "https://github.com/prometheus-community/elasticsearch_exporter/releases/download/v${version}/elasticsearch_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-libvirt-exporter:
-  version: "2.6.0"
+  version: "2.7.0"
   type: "url"
   sha256:
-    amd64: "1820ace3d38feebaf35ef2823ada1e95b538a080074c3f362caf39a7d3e39e91"
-    arm64: "b8d3bfbe590d1f2db4faac48984d5b2bcf2cfa525c39f9a8d307912220307550"
+    amd64: "5541d2f142dfe782a101a7d24948e9e39c8cff1275fb9e125b794fef0fc0a627"
+    arm64: "343e1096149cdba2794c2bf6c28441ca753be50fd98928e10a053e6e3c503e0d"
   location: "https://github.com/inovex/prometheus-libvirt-exporter/releases/download/v${version}/prometheus-libvirt-exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-memcached-exporter:
-  version: "0.17.0"
+  version: "0.18.0"
   type: "url"
   sha256:
-    amd64: "40e85262e4340a56fa7cc96722cd596d25ed76ab501459b0b42f1f8e0562d0d1"
-    arm64: "d1abf0ef1196ff5de5cf3462eb962b4a3d6733327951ae6d81c062902b5f2a60"
+    amd64: "a8138e95dcd7ab2681b825fd77f365ce3378f99a107fb493bbdca80fc2dc92f8"
+    arm64: "1dd7aa32b81d6729d8fc00a31d10d8c49e20cb2bee7d35497c04cce7634b5dd2"
   location: "https://github.com/prometheus/memcached_exporter/releases/download/v${version}/memcached_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-mtail:
-  version: "3.4.14"
+  version: "3.5.0"
   type: "url"
   sha256:
-    amd64: "a01c7713d97c8725067e3f6cf2a5dccccb7aee62c8af57ffcff3a658f48b1b29"
-    arm64: "05c484b6a03510f8e6dfffccfe43453e71d357168c157342448e174f3263ca22"
+    amd64: "8177ac92873304231875aee71300f070c8f9b6486bd97f6e3b89f345365aeda1"
+    arm64: "80dab462995d28dbb2b068f229faab770b4b9c10b5a40a20e4b890ff7e64f566"
   location: "https://github.com/jaqx0r/mtail/releases/download/v${version}/mtail_${version}_linux_${debian_arch}.tar.gz"
 prometheus-mysqld-exporter:
-  version: "0.20.0"
+  version: "0.21.0"
   type: "url"
   sha256:
-    amd64: "5773496e9962ca3817b3599fe4d74f218c95c1295eb2a742462df8e035fe51bd"
-    arm64: "837804c0a59cbe1f3ab46670dec1b4c37940c8d48062374691b27f1f37abf8dd"
+    amd64: "dc38d4173ab07d1e2ec8699a3957d29d31c0b9619822cc3a451771c468f704c7"
+    arm64: "15e9dc9749a4cec2ddcb8195f1c4ff04ba4edc9ad6269efc4ee174aa1c7d5c07"
   location: "https://github.com/prometheus/mysqld_exporter/releases/download/v${version}/mysqld_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-node-exporter:
-  version: "1.12.1"
+  version: "1.13.1"
   type: "url"
   sha256:
-    amd64: "b51d8a76aa2a9156a55d501aca6276fae09e262259a5e4e831d2c2222f084e63"
-    arm64: "ad35b605f9954b9f1ffddf5ba054bdc5a98d790b9eae5291e1eeb83f1ecbd0e7"
+    amd64: "5c00c5234f1ee45900b25539a5a0ab82146a098c15c16a4ec3bc855b597a6477"
+    arm64: "96d82b3b261803f89815b325601cbbc58f49cd8265617bfde1527211934bdd48"
   location: "https://github.com/prometheus/node_exporter/releases/download/v${version}/node_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-openstack-exporter:
   version: "1.7.0"
@@ -271,28 +271,28 @@ prometheus-openstack-exporter:
     arm64: "d6e0b23fe755732a93796255e3a2be8ec5a699b0a64c21afd377c60ccf60cd55"
   location: "https://github.com/openstack-exporter/openstack-exporter/releases/download/v${version}/openstack-exporter_${version}_linux_${debian_arch}.tar.gz"
 prometheus-openstack-network-exporter:
-  version: "0.3.0"
+  version: "0.5.0"
   type: "url"
   sha256:
-    amd64: "bca401a6854bdc350578ff9e3477b4c54527c3f677d7549191e2523f1d03605d"
-    arm64: "06640f01fd088068f2552e702b624d4b9f2441d532409f8be7d94206fc18b9c0"
+    amd64: "46f2af8275fafa6aaaa84ee272c35d7e5e458fd64e34a3924d3744ef085fb991"
+    arm64: "cdf19c076119818089866ee40f26ce5c916326f94d38cf349b76b7df6392dac2"
   location: "https://github.com/openstack-k8s-operators/openstack-network-exporter/releases/download/v${version}/openstack-network-exporter-linux-${debian_arch}"
 prometheus-server:
   # NOTE(mnasiadka): lts_branch pins check_sources.py to the 3.13.x
   # release series instead of jumping to the latest major.minor.
   lts_branch: "3.13"
-  version: "3.13.3"
+  version: "3.13.7"
   type: "url"
   sha256:
-    amd64: "b349c732d8a853e657d0e7ae1bbad4d11b586615fb65fdc59d896b9f869c001e"
-    arm64: "aa9be9c36608e7ab7cc089726195d0e4fa74f87b330538df9d30d3da1f2b0e18"
+    amd64: "69b8fa6c5edd912da5f5ad1d8a89520c325cd859a0838b30bf98621e593dac89"
+    arm64: "ae7a89897e666e98ccf7ebd92fad605a62d49123529d18ac1106fcdc326bbe92"
   location: "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-${version}.linux-${debian_arch}.tar.gz"
 prometheus-valkey-exporter:
-  version: "1.92.1"
+  version: "1.99.0"
   type: "url"
   sha256:
-    amd64: "60e9819172ec1c954bad9b44ba0b15ef064e8551bd74461d0ed1a7585bb2c6ad"
-    arm64: "9aecfb030b173516266773e7d88256bedf414e6a552afc385cbb1ecd49f26832"
+    amd64: "93c7949cb06ea7075cb3b67a8c60937848063d0c9f2ab0521857e44720735ac7"
+    arm64: "3b6959d384781caa83e2d434d867d4b9251ae0bdccb13098aadb7b3ce26669fe"
   location: "https://github.com/oliver006/redis_exporter/releases/download/v${version}/redis_exporter-v${version}.linux-${debian_arch}.tar.gz"
 skyline-apiserver:
   type: "url"

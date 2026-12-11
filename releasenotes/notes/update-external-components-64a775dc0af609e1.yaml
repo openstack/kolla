@@ -1,0 +1,38 @@
+---
+upgrade:
+  - |
+    ``etcd`` has been updated from ``3.6.15`` to ``3.6.17``.
+  - |
+    ``gnocchi-base`` has been updated from ``4.7.0`` to ``4.7.1``.
+  - |
+    ``magnum-conductor-plugin-helm`` has been updated from ``4.3.0`` to
+    ``4.3.3``.
+  - |
+    ``prometheus-alertmanager`` has been updated from ``0.34.1`` to ``0.35.1``.
+  - |
+    ``prometheus-blackbox-exporter`` has been updated from ``0.28.0`` to
+    ``0.30.0``.
+  - |
+    ``prometheus-cadvisor`` has been updated from ``0.60.6`` to ``0.61.1``.
+  - |
+    ``prometheus-libvirt-exporter`` has been updated from ``2.6.0`` to
+    ``2.7.0``.
+  - |
+    ``prometheus-memcached-exporter`` has been updated from ``0.17.0`` to
+    ``0.18.0``.
+  - |
+    ``prometheus-mtail`` has been updated from ``3.4.14`` to ``3.5.0``.
+  - |
+    ``prometheus-mysqld-exporter`` has been updated from ``0.20.0`` to
+    ``0.21.0``.
+  - |
+    ``prometheus-node-exporter`` has been updated from ``1.12.1`` to
+    ``1.13.1``.
+  - |
+    ``prometheus-openstack-network-exporter`` has been updated from ``0.3.0``
+    to ``0.5.0``.
+  - |
+    ``prometheus-server`` has been updated from ``3.13.3`` to ``3.13.7``.
+  - |
+    ``prometheus-valkey-exporter`` has been updated from ``1.92.1`` to
+    ``1.99.0``.
