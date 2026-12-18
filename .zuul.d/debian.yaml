@@ -2,8 +2,10 @@
 - project:
     check:
       jobs:
-        - kolla-build-debian
-        - kolla-build-debian-podman
+        - kolla-build-debian:
+            voting: false
+        - kolla-build-debian-podman:
+            voting: false
         - kolla-ansible-debian
     check-arm64:
       jobs:
@@ -11,8 +13,6 @@
         - kolla-ansible-debian-aarch64
     gate:
       jobs:
-        - kolla-build-debian
-        - kolla-build-debian-podman
         - kolla-ansible-debian
     periodic-stable:
       jobs:

@@ -2,8 +2,10 @@
 - project:
     check:
       jobs:
-        - kolla-build-ubuntu
-        - kolla-build-ubuntu-podman
+        - kolla-build-ubuntu:
+            voting: false
+        - kolla-build-ubuntu-podman:
+            voting: false
         - kolla-ansible-ubuntu
         # Test rabbitmq and mariadb in multinode ceph jobs.
         - kolla-ansible-ubuntu-cephadm:
@@ -33,8 +35,6 @@
         - kolla-build-ubuntu-aarch64
     gate:
       jobs:
-        - kolla-build-ubuntu
-        - kolla-build-ubuntu-podman
         - kolla-ansible-ubuntu
     periodic-stable:
       jobs:

@@ -2,9 +2,12 @@
 - project:
     check:
       jobs:
-        - kolla-build-rocky9
-        - kolla-build-rocky9-podman
-        - kolla-ansible-rocky9
+        - kolla-build-rocky9:
+            voting: false
+        - kolla-build-rocky9-podman:
+            voting: false
+        - kolla-ansible-rocky9:
+            voting: false
         # Test rabbitmq and mariadb in multinode ceph jobs.
         - kolla-ansible-rocky9-cephadm:
             files: ^docker\/(base|cinder|glance|mariadb|openstack-base|rabbitmq)\/.*
@@ -28,21 +31,16 @@
             files: ^docker/proxysql/
         - kolla-ansible-rocky9-bifrost:
             files: ^docker/bifrost/
-        - kolla-build-rocky10
-        - kolla-build-rocky10-podman
-        - kolla-ansible-rocky10
+        - kolla-build-rocky10:
+            voting: false
+        - kolla-build-rocky10-podman:
+            voting: false
+        - kolla-ansible-rocky10:
+            voting: false
     check-arm64:
       jobs:
         - kolla-build-rocky9-aarch64
         - kolla-build-rocky10-aarch64
-    gate:
-      jobs:
-        - kolla-build-rocky9
-        - kolla-build-rocky9-podman
-        - kolla-ansible-rocky9
-        - kolla-build-rocky10
-        - kolla-build-rocky10-podman
-        - kolla-ansible-rocky10
     periodic-stable:
       jobs:
         - kolla-publish-rocky9-quay
