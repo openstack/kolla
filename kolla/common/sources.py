@@ -135,10 +135,13 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/trove-dashboard/'
                      'trove-dashboard-${openstack_branch}.tar.gz')},
+    # NOTE: There is no unmaintained-2025.1 tarball for venus-dashboard,
+    # because nothing merged on its unmaintained/2025.1 branch. Use the
+    # stable-2025.1 one.
     'horizon-plugin-venus-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/venus-dashboard/'
-                     'venus-dashboard-${openstack_branch}.tar.gz')},
+                     'venus-dashboard-stable-2025.1.tar.gz')},
     'horizon-plugin-watcher-dashboard': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/watcher-dashboard/'
@@ -425,10 +428,13 @@ SOURCES = {
         'type': 'url',
         'location': ('$tarballs_base/openstack/trove/'
                      'trove-${openstack_branch}.tar.gz')},
+    # NOTE: There is no unmaintained-2025.1 tarball for venus,
+    # because nothing merged on its unmaintained/2025.1 branch. Use the
+    # stable-2025.1 one.
     'venus-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/venus/'
-                     'venus-${openstack_branch}.tar.gz')},
+                     'venus-stable-2025.1.tar.gz')},
     'watcher-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/watcher/'
