@@ -1,6 +1,6 @@
-[centos-ceph-reef]
-name=(OpenDev mirror) CentOS-$stream - Ceph Reef
-baseurl=http://MIRROR/centos-stream/SIGs/$stream/storage/$basearch/ceph-reef/
+[centos-ceph-squid]
+name=(OpenDev mirror) CentOS-$stream - Ceph Squid
+baseurl=http://MIRROR/centos-stream/SIGs/$stream/storage/$basearch/ceph-squid/
 gpgcheck=1
 enabled=0
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-SIG-Storage

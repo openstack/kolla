@@ -1,0 +1,15 @@
+---
+fixes:
+  - |
+    EL9 images get Ceph Squid client packages from the CentOS Storage SIG
+    again, not from ``download.ceph.com``. EPEL 9 replaced ``thrift`` 0.15
+    with ``thrift0.25`` and rebuilt ``parquet-libs`` against it, so the
+    ``download.ceph.com`` packages, which need ``libthrift-0.15.0.so``, could
+    no longer be installed. The Storage SIG has Squid 19.2.7 built against
+    ``thrift0.25``.
+upgrade:
+  - |
+    On Rocky Linux 9 and CentOS Stream 9 the Ceph repository is now
+    ``centos-ceph-squid`` from the CentOS Storage SIG, and no longer
+    ``ceph-squid`` from ``download.ceph.com``. If you mirror repositories,
+    add a mirror of the new one and use the new name.

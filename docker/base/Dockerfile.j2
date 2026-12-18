@@ -63,15 +63,6 @@ COPY dnf.conf /etc/dnf/dnf.conf
     'td.repo',
 ] %}
 
-{% if base_distro_tag.startswith('9') or base_distro_tag.startswith('stream9') %}
-# NOTE(bbezak): The CentOS Storage SIG only built Ceph Squid 19.2.5 for el9,
-# which misses the 19.2.6 CVE fixes, so get Ceph from download.ceph.com here.
-# el10 keeps using centos-release-ceph-squid.
-    {% set base_yum_repo_files = base_yum_repo_files + [
-        'ceph.repo',
-    ] %}
-{% endif %}
-
 {% set base_yum_url_packages = [
 ] %}
 
@@ -147,7 +138,7 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     ] %}
 {% else %}
     {% set base_centos_yum_repo_packages = [
-        'centos-release-ceph-reef',
+        'centos-release-ceph-squid',
         'centos-release-nfv-openvswitch',
         'centos-release-openstack-epoxy',
         'centos-release-opstools',
@@ -176,7 +167,7 @@ RUN rm -f /etc/rpm/macros.image-language-conf \
     ] %}
 {% else %}
     {% set base_centos_yum_repos_to_disable = [
-        'centos-ceph-reef',
+        'centos-ceph-squid',
         'centos-nfv-openvswitch',
         'centos-opstools',
         'epel',
