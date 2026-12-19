@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Fixes the Neutron ``radvd`` wrapper failing to start ``radvd``
+    containers with Podman, which left instances on SLAAC and stateless
+    DHCPv6 subnets without IPv6 router advertisements.
+    `LP#2193465 <https://bugs.launchpad.net/kolla/+bug/2193465>`__

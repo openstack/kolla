@@ -9,6 +9,7 @@ ARGS="$@"
 # dnsmasq --no-hosts --no-resolv --except-interface=lo \
 #   --pid-file=/var/lib/neutron/dhcp/317716b8-919a-4a6f-8db1-78128ec3b100/pid  \
 #   --dhcp-hostsfile=/var/lib/neutron/dhcp/317716b8-919a-4a6f-8db1-78128ec3b100/host ...
+NETNS=$(ip netns identify)
 NETWORK_ID=$(echo $ARGS| awk '{if (match($0, /(\w{8}-\w{4}-\w{4}-\w{4}-\w{12})/,m)) print m[0] }')
 NAME=${KOLLA_NAME}_radvd_${NETWORK_ID}
 if [[ -S "/var/run/docker.sock" ]]; then
