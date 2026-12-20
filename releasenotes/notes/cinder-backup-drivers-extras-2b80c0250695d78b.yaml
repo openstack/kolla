@@ -1,0 +1,8 @@
+---
+fixes:
+  - |
+    Fixes the Cinder images, which did not install the dependencies of the
+    S3, Swift and Google Cloud Storage backup drivers. Cinder moved these
+    dependencies to optional extras, so ``cinder-backup`` could not create
+    backups with these drivers.
+    `LP#2193595 <https://bugs.launchpad.net/kolla/+bug/2193595>`__
