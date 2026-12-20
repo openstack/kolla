@@ -21,6 +21,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
         'lvm2',
         'nvme-cli',
         'qemu-img',
+        'qemu-kvm-block-rbd',
         'systemd-udev'
     ] %}
 {% elif base_package_type == 'deb' %}
@@ -35,6 +36,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
         'python3-cephfs',
         'python3-rados',
         'python3-rbd',
+        'qemu-block-extra',
         'qemu-utils'
     ] %}
 {% endif %}
