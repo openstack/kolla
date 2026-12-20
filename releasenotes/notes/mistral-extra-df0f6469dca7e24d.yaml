@@ -1,0 +1,7 @@
+---
+fixes:
+  - |
+    Fixes the Mistral images, which did not install ``mistral-extra``.
+    Workflows can now use the OpenStack actions and the ``create_instance``
+    and ``delete_instance`` workflows.
+    `LP#2193594 <https://bugs.launchpad.net/kolla/+bug/2193594>`__

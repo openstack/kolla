@@ -43,6 +43,7 @@
       - openstack/masakari-monitors
       - openstack/mistral
       - openstack/mistral-dashboard
+      - openstack/mistral-extra
       - openstack/networking-baremetal
       - openstack/networking-generic-switch
       - openstack/networking-sfc

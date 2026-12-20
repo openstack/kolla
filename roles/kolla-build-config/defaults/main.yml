@@ -42,6 +42,7 @@ kolla_build_sources:
   openstack/masakari-monitors: masakari-monitors
   openstack/mistral: mistral-base
   openstack/mistral-dashboard: horizon-plugin-mistral-dashboard
+  openstack/mistral-extra: mistral-base-plugin-mistral-extra
   openstack/networking-baremetal: neutron-base-plugin-networking-baremetal
   openstack/networking-generic-switch: neutron-base-plugin-networking-generic-switch
   openstack/networking-sfc:
