@@ -1,0 +1,9 @@
+---
+upgrade:
+  - |
+    ``etcd`` has been updated from ``3.6.17`` to ``3.6.18``.
+  - |
+    ``prometheus-mtail`` has been updated from ``3.5.0`` to ``3.5.2``.
+  - |
+    ``prometheus-valkey-exporter`` has been updated from ``1.99.0`` to
+    ``1.100.0``.

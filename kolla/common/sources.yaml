@@ -35,11 +35,11 @@ etcd:
   # NOTE(mnasiadka): lts_branch pins check_sources.py to the 3.6.x
   # release series instead of jumping to the latest major.minor.
   lts_branch: "3.6"
-  version: "3.6.17"
+  version: "3.6.18"
   type: "url"
   sha256:
-    amd64: "5c6365e03d0c81f605458f3f9a115f6daaebca08d1fb42d3ab0f1a38fd30909c"
-    arm64: "cb49ad3c3a722957c8ddfd77870539f7db89d00c2a970c014dead2cb62792814"
+    amd64: "3482439e0971c6f538b477356fc86825c3a792d2a8d5e67b15550b552e35f3cb"
+    arm64: "99804bec39d07ab315e28e37c0428d6da995908d81b8a21a5cfd91b2f3a5c577"
   location: "https://github.com/etcd-io/etcd/releases/download/v${version}/etcd-v${version}-linux-${debian_arch}.tar.gz"
 glance-base:
   type: "url"
@@ -243,11 +243,11 @@ prometheus-memcached-exporter:
     arm64: "1dd7aa32b81d6729d8fc00a31d10d8c49e20cb2bee7d35497c04cce7634b5dd2"
   location: "https://github.com/prometheus/memcached_exporter/releases/download/v${version}/memcached_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-mtail:
-  version: "3.5.0"
+  version: "3.5.2"
   type: "url"
   sha256:
-    amd64: "8177ac92873304231875aee71300f070c8f9b6486bd97f6e3b89f345365aeda1"
-    arm64: "80dab462995d28dbb2b068f229faab770b4b9c10b5a40a20e4b890ff7e64f566"
+    amd64: "200066e1d983c9081aad2a7c7a38bc5b813b59f092f21671ab5694835a0c19f1"
+    arm64: "c3651d2fa6b8851a81101418e91527060a5cb12a5b317f10e97e0e12d2af6aec"
   location: "https://github.com/jaqx0r/mtail/releases/download/v${version}/mtail_${version}_linux_${debian_arch}.tar.gz"
 prometheus-mysqld-exporter:
   version: "0.21.0"
@@ -288,11 +288,11 @@ prometheus-server:
     arm64: "ae7a89897e666e98ccf7ebd92fad605a62d49123529d18ac1106fcdc326bbe92"
   location: "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-${version}.linux-${debian_arch}.tar.gz"
 prometheus-valkey-exporter:
-  version: "1.99.0"
+  version: "1.100.0"
   type: "url"
   sha256:
-    amd64: "93c7949cb06ea7075cb3b67a8c60937848063d0c9f2ab0521857e44720735ac7"
-    arm64: "3b6959d384781caa83e2d434d867d4b9251ae0bdccb13098aadb7b3ce26669fe"
+    amd64: "bae390cfbc09b83c739a2d440a3cd73dd2be7c437bc0e9ecf39d599d7e043047"
+    arm64: "bb7287fae0d49ed5bded8df77f26aee7caf4fa9b0f391774c0a418c22c2744aa"
   location: "https://github.com/oliver006/redis_exporter/releases/download/v${version}/redis_exporter-v${version}.linux-${debian_arch}.tar.gz"
 skyline-apiserver:
   type: "url"
