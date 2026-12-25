@@ -215,11 +215,11 @@ prometheus-blackbox-exporter:
     arm64: "ce1ded666c258996aa6370aa30425206d1bac49ee8da9d3b93f80f21a60b2311"
   location: "https://github.com/prometheus/blackbox_exporter/releases/download/v${version}/blackbox_exporter-${version}.linux-${debian_arch}.tar.gz"
 prometheus-cadvisor:
-  version: "0.61.1"
+  version: "0.62.0"
   type: "url"
   sha256:
-    amd64: "6d7cbf3324c48bc122cd246845cb0ae682fa32145e80c8bc37f3a6f6047e97a3"
-    arm64: "da34d792f8fc91668b296a8e47c0b4588f52a9016c808024f7943b48186b7769"
+    amd64: "3c955ab8eb96acd1bb047feaa1c59481e140c027520b718e2a7c9610e308263f"
+    arm64: "65c30edce4f7fc32679636b2cff654bc424439031fbf45a3e75faca9c37111f5"
   location: "https://github.com/google/cadvisor/releases/download/v${version}/cadvisor-v${version}-linux-${debian_arch}"
 prometheus-elasticsearch-exporter:
   version: "1.11.0"

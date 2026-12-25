@@ -1,0 +1,4 @@
+---
+upgrade:
+  - |
+    ``prometheus-cadvisor`` has been updated from ``0.61.1`` to ``0.62.0``.
