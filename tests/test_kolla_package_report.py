@@ -38,32 +38,56 @@ kolla_package_report = load_module(
 
 class ParseParentTest(base.BaseTestCase):
 
-    def test_buildkit(self):
-        self.assertEqual('nova-base', kolla_package_report.parse_parent([
-            'INFO:kolla.common.utils.nova-api:#2 [internal] load metadata '
-            'for docker.io/kolla/nova-base:master-rocky-10\n',
-            'INFO:kolla.common.utils.nova-api:#4 [1/7] FROM '
-            'docker.io/kolla/nova-base:master-rocky-10@sha256:00\n']))
+    def test_single_stage(self):
+        self.assertEqual('nova-base', kolla_package_report.parse_parent(
+            'FROM kolla/nova-base:master-rocky-10\n'
+            'LABEL maintainer="Kolla Project"\n'))
 
-    def test_buildkit_padded(self):
-        self.assertEqual('openstack-base', kolla_package_report.parse_parent([
-            'INFO:kolla.common.utils.nova-base:#5 [ 1/23] FROM '
-            'docker.io/kolla/openstack-base:master-rocky-10@sha256:00\n']))
+    def test_multistage(self):
+        self.assertEqual(
+            'openstack-base-runtime', kolla_package_report.parse_parent(
+                'FROM kolla/openstack-base:master-rocky-10 AS builder\n'
+                'RUN mkdir -p /wheels\n'
+                'FROM kolla/openstack-base-runtime:master-rocky-10\n'
+                'COPY --from=kolla/openstack-base:master-rocky-10 /a /a\n'))
 
-    def test_podman(self):
-        self.assertEqual('openstack-base', kolla_package_report.parse_parent([
-            'INFO:kolla.common.utils.nova-base:STEP 1/15: FROM '
-            'kolla/openstack-base:master-rocky-10\n']))
+    def test_lowercase_from(self):
+        self.assertEqual('base', kolla_package_report.parse_parent(
+            'from kolla/base:master-rocky-10\n'))
 
     def test_external_base(self):
-        self.assertEqual('rockylinux', kolla_package_report.parse_parent([
-            'INFO:kolla.common.utils.base:#5 [ 1/23] FROM '
-            'quay.io/rockylinux/rockylinux:10@sha256:00\n']))
+        self.assertEqual('rockylinux', kolla_package_report.parse_parent(
+            'FROM quay.io/rockylinux/rockylinux:10\n'))
+
+    def test_continuation_line(self):
+        self.assertEqual('nova-base', kolla_package_report.parse_parent(
+            'FROM kolla/nova-base:master-rocky-10\n'
+            'RUN python3 -c "\\\n'
+            'from oslo_config import cfg"\n'))
+
+    def test_heredoc(self):
+        self.assertEqual('nova-base', kolla_package_report.parse_parent(
+            'FROM kolla/nova-base:master-rocky-10\n'
+            'RUN <<EOF\n'
+            'FROM kolla/not-a-parent:master\n'
+            'EOF\n'
+            'COPY <<-"END" /etc/foo\n'
+            '\tFROM kolla/not-a-parent-either:master\n'
+            '\tEND\n'))
+
+    def test_comment(self):
+        self.assertEqual('nova-base', kolla_package_report.parse_parent(
+            'FROM kolla/nova-base:master-rocky-10\n'
+            '# FROM kolla/not-a-parent:master\n'))
+
+    def test_platform_flag(self):
+        self.assertEqual('openstack-base', kolla_package_report.parse_parent(
+            'FROM --platform=$BUILDPLATFORM kolla/openstack-base:master'
+            ' AS builder\n'))
 
     def test_no_from(self):
-        self.assertIsNone(kolla_package_report.parse_parent([
-            'INFO:kolla.common.utils.base:Building started\n',
-            'INFO:kolla.common.utils.base:#5 ' + 'x' * 200000 + '\n']))
+        self.assertIsNone(kolla_package_report.parse_parent(
+            'LABEL maintainer="Kolla Project"\n'))
 
 
 class AnalyseTest(base.BaseTestCase):
@@ -75,16 +99,16 @@ class AnalyseTest(base.BaseTestCase):
     def setUp(self):
         super().setUp()
         tmp = self.useFixture(fixtures.TempDir()).path
-        self.logdir = os.path.join(tmp, 'build')
+        self.dockerfile_dir = os.path.join(tmp, 'docker')
         self.pkgdir = os.path.join(tmp, 'packages')
-        os.mkdir(self.logdir)
+        os.mkdir(self.dockerfile_dir)
         os.mkdir(self.pkgdir)
 
     def _image(self, image, parent, packages=None):
-        with open(os.path.join(self.logdir, image + '.log'), 'w') as f:
-            f.write('INFO:kolla.common.utils.%s:#4 [1/3] FROM '
-                    'docker.io/kolla/%s:master-rocky-10@sha256:00\n' %
-                    (image, parent))
+        os.makedirs(os.path.join(self.dockerfile_dir, image))
+        with open(os.path.join(self.dockerfile_dir, image, 'Dockerfile'),
+                  'w') as f:
+            f.write('FROM kolla/%s:master-rocky-10\n' % parent)
         if packages is not None:
             with open(os.path.join(self.pkgdir, image + '.txt'), 'w') as f:
                 f.write(''.join(p + '\n' for p in packages))
@@ -107,7 +131,8 @@ class AnalyseTest(base.BaseTestCase):
         self._image('nova-compute', 'nova-base',
                     ['bash', 'git', 'libnl3', 'libfoo', 'gpg-pubkey'])
 
-        report = kolla_package_report.analyse(self.logdir, self.pkgdir, 1)
+        report = kolla_package_report.analyse(
+            self.dockerfile_dir, self.pkgdir, 1)
 
         self.assertEqual(
             [{'package': 'libbar',
@@ -136,14 +161,15 @@ class AnalyseTest(base.BaseTestCase):
              'installed'],
             report['warnings'])
         self.assertEqual([], kolla_package_report.analyse(
-            self.logdir, self.pkgdir, 2)['candidates'])
+            self.dockerfile_dir, self.pkgdir, 2)['candidates'])
 
     def test_parent_without_package_list_skipped(self):
         self._image('base', 'rockylinux', ['bash'])
         self._image('openstack-base', 'base')
         self._image('nova-base', 'openstack-base', ['bash', 'git', 'libnl3'])
 
-        report = kolla_package_report.analyse(self.logdir, self.pkgdir, 0)
+        report = kolla_package_report.analyse(
+            self.dockerfile_dir, self.pkgdir, 0)
 
         self.assertEqual(['nova-base'], report['skipped'])
         self.assertEqual(['bash'],

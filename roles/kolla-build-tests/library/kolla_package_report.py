@@ -15,7 +15,8 @@
 import collections
 import glob
 import os
-import re
+
+from kolla.image.dockerfile import instructions
 
 DOCUMENTATION = '''
 ---
@@ -28,9 +29,9 @@ description:
     with the closest common parent image they could be moved to, and
     packages an image removes compared with its parent.
 options:
-  logdir:
-    description: Path to the kolla-build log files, used to find each
-      image's parent.
+  dockerfile_dir:
+    description: Path to the Dockerfiles rendered by kolla-build, used to
+      find each image's parent.
     required: true
     type: path
   pkgdir:
@@ -48,7 +49,7 @@ options:
 EXAMPLES = '''
 - name: Report packages installed in kolla images
   kolla_package_report:
-    logdir: /home/zuul/zuul-output/logs/kolla/build
+    dockerfile_dir: /home/zuul/zuul-output/logs/kolla/build/work_dir/docker
     pkgdir: /home/zuul/zuul-output/logs/kolla/packages
   register: result
 '''
@@ -76,37 +77,21 @@ report:
   type: str
 '''
 
-# Lines longer than this are JSON-escaped output (e.g. bifrost's ansible
-# run) and are expensive to match.
-MAX_LINE = 8192
-
-# docker (BuildKit): INFO:kolla.common.utils.<image>:#<step> [<secs>] <payload>
-# podman:            INFO:kolla.common.utils.<image>:<payload>
-PREFIX = re.compile(
-    r'^[A-Z]+:kolla\.common\.utils\.[^:]+:'
-    r'(?:#(\d+) (?:\d+(?:\.\d+)? ?)?)?(.*)$')
-FROM = re.compile(r'^(?:\[\s*1/\d+\]|STEP 1/\d+:) FROM \S*?/([^/:\s]+):')
-
 # rpm's pseudo-package for imported GPG keys, not an installed package.
 IGNORED_PACKAGES = {'gpg-pubkey'}
 
 
-def payloads(lines):
-    for line in lines:
-        if len(line) > MAX_LINE:
-            continue
-        m = PREFIX.match(line.rstrip('\n'))
-        if m:
-            yield m.group(1), m.group(2)
-
-
-def parse_parent(lines):
-    """Return the image named in the first FROM line of a build log."""
-    for _, p in payloads(lines):
-        m = FROM.match(p)
-        if m:
-            return m.group(1)
-    return None
+def parse_parent(content):
+    """Return the image the final stage of a Dockerfile is built from."""
+    parent = None
+    for instruction, arguments in instructions(content):
+        if instruction == 'FROM':
+            # Skip flags such as --platform=...
+            parent = next((arg for arg in arguments.split()
+                           if not arg.startswith('--')), parent)
+    if parent is None:
+        return None
+    return parent.split('@')[0].rsplit('/', 1)[-1].split(':')[0]
 
 
 def read_packages(path):
@@ -135,12 +120,12 @@ def common_parent(images, parents):
     return common
 
 
-def analyse(logdir, pkgdir, threshold):
+def analyse(dockerfile_dir, pkgdir, threshold):
     parents = {}
-    for filename in sorted(glob.glob(os.path.join(logdir, '*.log'))):
-        image = os.path.splitext(os.path.basename(filename))[0]
-        with open(filename, errors='replace') as f:
-            parents[image] = parse_parent(f)
+    for dirpath, _, filenames in os.walk(dockerfile_dir):
+        if 'Dockerfile' in filenames:
+            with open(os.path.join(dirpath, 'Dockerfile')) as f:
+                parents[os.path.basename(dirpath)] = parse_parent(f.read())
     # Only images built in this run count as parents.
     parents = {i: p if p in parents else None for i, p in parents.items()}
 
@@ -228,18 +213,18 @@ def main():
 
     module = AnsibleModule(
         argument_spec=dict(
-            logdir=dict(type='path', required=True),
+            dockerfile_dir=dict(type='path', required=True),
             pkgdir=dict(type='path', required=True),
             threshold=dict(type='int', default=10),
         ),
         supports_check_mode=True,
     )
     p = module.params
-    for opt in ('logdir', 'pkgdir'):
+    for opt in ('dockerfile_dir', 'pkgdir'):
         if not os.path.isdir(p[opt]):
             module.fail_json(msg='%s is not a directory' % p[opt])
 
-    report = analyse(p['logdir'], p['pkgdir'], p['threshold'])
+    report = analyse(p['dockerfile_dir'], p['pkgdir'], p['threshold'])
     # 'warnings' is reserved for Ansible's own warnings.
     module.exit_json(changed=False,
                      candidates=report['candidates'],

@@ -12,8 +12,10 @@
       timeout: 1800
 
     - name: Compare installed packages with parent images
+      vars:
+        ansible_python_interpreter: "{{ kolla_build_tests_virtualenv_path }}/bin/python"
       kolla_package_report:
-        logdir: "{{ kolla_build_tests_logs_dir }}"
+        dockerfile_dir: "{{ kolla_build_tests_dockerfile_dir }}"
         pkgdir: "{{ kolla_build_tests_pkg_dir }}"
         threshold: "{{ kolla_build_tests_threshold }}"
       register: kolla_build_tests_packages

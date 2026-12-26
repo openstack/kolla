@@ -75,5 +75,6 @@
       import_role:
         name: kolla-build-tests
       vars:
-        kolla_build_tests_logs_dir: "{{ kolla_build_logs_dir }}"
+        kolla_build_tests_dockerfile_dir: "{{ kolla_build_logs_dir }}/work_dir/docker"
+        kolla_build_tests_virtualenv_path: "{{ virtualenv_path }}"
         kolla_build_tests_report_dir: "{{ kolla_logs_dir }}"
