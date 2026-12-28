@@ -1,4 +1,6 @@
 ---
+# NOTE: New versions are proposed by the kolla-check-sources job, the script
+# is playbooks/proposal/kolla_check_sources.py in openstack/project-config.
 openstack-base:
   type: "url"
   location: "$tarballs_base/openstack/requirements/requirements-${openstack_branch}.tar.gz"

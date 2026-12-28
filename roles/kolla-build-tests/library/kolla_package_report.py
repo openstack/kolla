@@ -15,8 +15,7 @@
 import collections
 import glob
 import os
-
-from kolla.image.dockerfile import instructions
+import re
 
 DOCUMENTATION = '''
 ---
@@ -79,6 +78,45 @@ report:
 
 # rpm's pseudo-package for imported GPG keys, not an installed package.
 IGNORED_PACKAGES = {'gpg-pubkey'}
+
+HEREDOC = re.compile(r'<<(-?)(["\']?)([A-Za-z_][A-Za-z0-9_]*)\2')
+
+
+def instructions(content):
+    """Yield (INSTRUCTION, arguments) for each instruction of a Dockerfile.
+
+    Continuation lines are joined, and empty lines, comments (also inside a
+    continued instruction) and heredoc bodies are skipped. The escape parser
+    directive is not supported.
+    """
+    lines = content.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i].strip()
+        i += 1
+        if not line or line.startswith('#'):
+            continue
+        parts = [line]
+        while parts[-1].endswith('\\') and i < len(lines):
+            parts[-1] = parts[-1][:-1]
+            line = lines[i].strip()
+            i += 1
+            # Empty and comment lines don't end a continued instruction.
+            parts.append('\\' if not line or line.startswith('#') else line)
+        if parts[-1].endswith('\\'):
+            parts[-1] = parts[-1][:-1]
+        words = ' '.join(p.strip() for p in parts if p.strip()).split(None, 1)
+        keyword, arguments = words[0].upper(), ''.join(words[1:])
+        if keyword in ('RUN', 'COPY', 'ADD'):
+            for heredoc in HEREDOC.finditer(arguments):
+                while i < len(lines):
+                    body = lines[i].rstrip()
+                    i += 1
+                    if heredoc.group(1):
+                        body = body.lstrip('\t')
+                    if body == heredoc.group(3):
+                        break
+        yield keyword, arguments.strip()
 
 
 def parse_parent(content):
