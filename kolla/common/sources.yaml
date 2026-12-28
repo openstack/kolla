@@ -11,6 +11,15 @@ barbican-base:
 bifrost-base:
   type: "url"
   location: "$tarballs_base/openstack/bifrost/bifrost-${openstack_branch}.tar.gz"
+bifrost-base-plugin-openstack-cloud:
+  type: "git"
+  reference: "2.7.0"
+  location: "https://opendev.org/openstack/ansible-collections-openstack.git"
+bifrost-base-plugin-openvswitch-openvswitch:
+  lts_branch: "2"
+  type: "git"
+  reference: "2.2.2"
+  location: "https://github.com/ansible-collections/openvswitch.openvswitch.git"
 blazar-base:
   type: "url"
   location: "$tarballs_base/openstack/blazar/blazar-${openstack_branch}.tar.gz"
@@ -111,6 +120,35 @@ keystone-base:
 kolla-toolbox:
   type: "url"
   location: "$tarballs_base/openstack/requirements/requirements-${openstack_branch}.tar.gz"
+kolla-toolbox-plugin-ansible-posix:
+  lts_branch: "2"
+  type: "git"
+  reference: "2.2.2"
+  location: "https://github.com/ansible-collections/ansible.posix.git"
+kolla-toolbox-plugin-community-general:
+  lts_branch: "12"
+  type: "git"
+  reference: "12.6.8"
+  location: "https://github.com/ansible-collections/community.general.git"
+kolla-toolbox-plugin-community-mysql:
+  lts_branch: "4"
+  type: "git"
+  reference: "4.3.0"
+  location: "https://github.com/ansible-collections/community.mysql.git"
+kolla-toolbox-plugin-community-rabbitmq:
+  lts_branch: "1"
+  type: "git"
+  reference: "1.7.0"
+  location: "https://github.com/ansible-collections/community.rabbitmq.git"
+kolla-toolbox-plugin-openstack-cloud:
+  type: "git"
+  reference: "2.7.0"
+  location: "https://opendev.org/openstack/ansible-collections-openstack.git"
+kolla-toolbox-plugin-openvswitch-openvswitch:
+  lts_branch: "2"
+  type: "git"
+  reference: "2.2.2"
+  location: "https://github.com/ansible-collections/openvswitch.openvswitch.git"
 letsencrypt-lego:
   lts_branch: "4"
   version: "v4.35.2"

@@ -47,13 +47,15 @@ WORKDIR /bifrost
 ENV ANSIBLE_GATHER_TIMEOUT=30
 
 {% block bifrost_ansible_install %}
+ADD plugins-archive /
 {%- if base_package_type == 'deb' %}
 RUN apt-get --error-on=any update && \
 {%- else %}
 RUN echo " " && \
 {%- endif %}
     bash -c '$VENV/bin/pip install "ansible>=12,<14" && \
-    $VENV/bin/ansible-galaxy collection install -r /bifrost/ansible-collections-requirements.yml && \
+    $VENV/bin/ansible-galaxy collection install --offline /plugins/*/ && \
+    $VENV/bin/ansible-galaxy collection install --offline -r /bifrost/ansible-collections-requirements.yml && \
     $VENV/bin/ansible-playbook -vvvv -i /bifrost/playbooks/inventory/target \
     /bifrost/playbooks/install.yaml \
     -e upper_constraints_file="/requirements/upper-constraints.txt" \

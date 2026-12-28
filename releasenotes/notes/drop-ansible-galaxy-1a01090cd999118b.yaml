@@ -1,0 +1,13 @@
+---
+upgrade:
+  - |
+    The ``kolla-toolbox`` and ``bifrost-base`` images no longer install Ansible
+    collections from Ansible Galaxy. The collections are now pinned plugin
+    sources, fetched by ``kolla-build`` from GitHub and OpenDev. To use a
+    different version, set ``reference`` in the matching section of
+    ``kolla-build.conf``, for example
+    ``[kolla-toolbox-plugin-community-general]``.
+  - |
+    The ``requirements.yml`` file has been removed from the ``kolla-toolbox``
+    image. Template overrides of the ``kolla_toolbox_collections_install``
+    block that copy this file need to be updated.
