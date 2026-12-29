@@ -11,7 +11,17 @@ kolla_build_config: {}
 
 # Dict mapping project names to sections in kolla-build.conf.
 kolla_build_sources:
+  ansible-collections/ansible.posix: kolla-toolbox-plugin-ansible-posix
+  ansible-collections/community.general: kolla-toolbox-plugin-community-general
+  ansible-collections/community.mysql: kolla-toolbox-plugin-community-mysql
+  ansible-collections/community.rabbitmq: kolla-toolbox-plugin-community-rabbitmq
+  ansible-collections/openvswitch.openvswitch:
+    - bifrost-base-plugin-openvswitch-openvswitch
+    - kolla-toolbox-plugin-openvswitch-openvswitch
   gnocchixyz/gnocchi: gnocchi-base
+  openstack/ansible-collections-openstack:
+    - bifrost-base-plugin-openstack-cloud
+    - kolla-toolbox-plugin-openstack-cloud
   openstack/aodh: aodh-base
   openstack/barbican: barbican-base
   openstack/bifrost: bifrost-base

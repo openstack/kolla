@@ -11,8 +11,20 @@
     roles:
       - zuul: openstack/ansible-collection-kolla
     required-projects:
+      - name: ansible-collections/ansible.posix
+        override-checkout: 2.2.2
+      - name: ansible-collections/community.general
+        override-checkout: 12.6.8
+      - name: ansible-collections/community.mysql
+        override-checkout: 4.3.0
+      - name: ansible-collections/community.rabbitmq
+        override-checkout: 1.7.0
+      - name: ansible-collections/openvswitch.openvswitch
+        override-checkout: 2.2.2
       - name: gnocchixyz/gnocchi
         override-checkout: 4.7.0
+      - name: openstack/ansible-collections-openstack
+        override-checkout: 2.7.0
       - openstack/aodh
       - openstack/barbican
       - openstack/bifrost
