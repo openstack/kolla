@@ -67,11 +67,18 @@ Communication
 IRC Channel
     ``#openstack-kolla`` (`channel logs`_) on `OFTC <http://oftc.net>`_
 
+Matrix Room
+    `#openstack-kolla:opendev.org <https://matrix.to/#/#openstack-kolla:opendev.org>`__
+
+    Kolla is trying out Matrix as a second chat service. IRC and Matrix are
+    equally welcome, but they are not bridged: messages sent in one do not
+    appear in the other. The weekly meeting is held on IRC only.
+
 Weekly Meetings
     In the IRC channel (`meeting information`_)
 
 Mailing list (prefix subjects with ``[kolla]``)
-    https://lists.openstack.org/pipermail/openstack-discuss/
+    https://lists.openstack.org/mailman3/lists/openstack-discuss.lists.openstack.org/
 
 Meeting Agenda
     :ref:`Meeting agenda <meeting-agenda>`
