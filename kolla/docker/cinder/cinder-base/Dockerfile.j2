@@ -41,7 +41,7 @@ LABEL maintainer="{{ maintainer }}" name="{{ image_name }}"
 {{ macros.install_packages(cinder_base_packages | customizable("packages")) }}
 
 {% set cinder_base_pip_packages = [
-    '/cinder'
+    '/cinder[gcs,s3,swift]'
 ] %}
 
 ADD cinder-base-archive /cinder-base-source
