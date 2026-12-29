@@ -1,4 +1,5 @@
 ---
+# NOTE: Not used by the Dockerfile, kept for template overrides copying it.
 collections:
   - name: ansible.posix
     version: '<2'

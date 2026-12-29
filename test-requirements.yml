@@ -1,5 +1,15 @@
 ---
 collections:
-  - ansible.posix
-  - community.docker
-  - community.general
+  - name: https://github.com/ansible-collections/ansible.posix
+    type: git
+    version: 2.2.2
+  - name: https://github.com/ansible-collections/community.docker
+    type: git
+    version: 5.4.2
+  - name: https://github.com/ansible-collections/community.general
+    type: git
+    version: 12.6.8
+  # Dependency of community.docker
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering
+    type: git
+    version: 1.1.5

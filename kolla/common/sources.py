@@ -11,6 +11,46 @@
 # limitations under the License.
 
 SOURCES = {
+    'bifrost-base-plugin-openstack-cloud': {
+        'type': 'git',
+        'reference': '2.7.0',
+        'location': ('https://opendev.org/openstack/'
+                     'ansible-collections-openstack.git')},
+    'bifrost-base-plugin-openvswitch-openvswitch': {
+        'type': 'git',
+        'reference': '2.2.2',
+        'location': ('https://github.com/ansible-collections/'
+                     'openvswitch.openvswitch.git')},
+    'kolla-toolbox-plugin-ansible-posix': {
+        'type': 'git',
+        'reference': '1.6.2',
+        'location': ('https://github.com/ansible-collections/'
+                     'ansible.posix.git')},
+    'kolla-toolbox-plugin-community-general': {
+        'type': 'git',
+        'reference': '3.8.10',
+        'location': ('https://github.com/ansible-collections/'
+                     'community.general.git')},
+    'kolla-toolbox-plugin-community-mysql': {
+        'type': 'git',
+        'reference': '2.4.2',
+        'location': ('https://github.com/ansible-collections/'
+                     'community.mysql.git')},
+    'kolla-toolbox-plugin-community-rabbitmq': {
+        'type': 'git',
+        'reference': '1.7.0',
+        'location': ('https://github.com/ansible-collections/'
+                     'community.rabbitmq.git')},
+    'kolla-toolbox-plugin-openstack-cloud': {
+        'type': 'git',
+        'reference': '2.7.0',
+        'location': ('https://opendev.org/openstack/'
+                     'ansible-collections-openstack.git')},
+    'kolla-toolbox-plugin-openvswitch-openvswitch': {
+        'type': 'git',
+        'reference': '2.2.2',
+        'location': ('https://github.com/ansible-collections/'
+                     'openvswitch.openvswitch.git')},
     'openstack-base': {
         'type': 'url',
         'location': ('$tarballs_base/openstack/requirements/'
