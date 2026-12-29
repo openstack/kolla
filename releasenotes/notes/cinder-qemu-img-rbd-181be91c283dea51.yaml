@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    Fixes the Cinder images, which did not install the ``rbd`` block driver
+    of ``qemu-img``. With the RBD backend, the rebuild of a volume-backed
+    instance failed with "Unable to load block driver rbd". The images now
+    install ``qemu-block-extra`` (Debian and Ubuntu) and
+    ``qemu-kvm-block-rbd`` (Rocky Linux).
+    `LP#2193596 <https://bugs.launchpad.net/kolla/+bug/2193596>`__
