@@ -23,3 +23,5 @@ RUN chmod 644 /usr/local/bin/kolla_cinder_extend_start
 {% block cinder_api_footer %}{% endblock %}
 {% block footer %}{% endblock %}
 {{ macros.kolla_cleanup_repos() }}
+
+USER cinder
