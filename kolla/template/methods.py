@@ -190,11 +190,13 @@ def handle_repos(context, reponames, mode):
 
             elif base_package_type == "deb":
                 if mode == "enable":
+                    # NOTE(mnasiadka): Support multiple urls
+                    url = ' '.join(_repo['url'].splitlines())
                     commands += APT_REPO.format(
                         component=_repo['component'],
                         gpg_key=_repo['gpg_key'],
                         suite=_repo['suite'],
-                        url=_repo['url'],
+                        url=url,
                         repo=repo,
                     )
 

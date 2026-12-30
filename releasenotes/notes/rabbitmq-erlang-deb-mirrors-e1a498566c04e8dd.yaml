@@ -1,0 +1,10 @@
+---
+upgrade:
+  - |
+    On Debian and Ubuntu ``x86_64`` images, Erlang is now installed from the
+    ``deb1.rabbitmq.com``/``deb2.rabbitmq.com`` mirrors instead of the
+    ``rabbitmq-erlang`` Launchpad PPA. The RabbitMQ server repository now also
+    uses both mirrors, and ``aarch64`` images now use native ``arm64``
+    RabbitMQ server packages instead of ``amd64`` ones. ``aarch64`` images
+    still use the Launchpad PPA for Erlang, because the mirrors only publish
+    ``amd64`` Erlang packages.
